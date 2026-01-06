@@ -11,7 +11,7 @@ import ThemeKit
 struct CardView:View{
     let scrum: DailyScrum
     var body: some View{
-        VStack(alignment: .leading){
+        VStack(alignment: .leading, spacing: 5){
             Text(scrum.title)
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
@@ -25,6 +25,7 @@ struct CardView:View{
                     .accessibilityLabel("\(scrum.lengthInMinutes) minute meeting")
             }
             .font(.caption)
+            .padding(.leading, 8)
         }
         .padding()
         .foregroundColor(scrum.theme.accentColor)

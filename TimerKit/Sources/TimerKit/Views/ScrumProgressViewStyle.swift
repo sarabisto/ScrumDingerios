@@ -33,5 +33,5 @@ public struct ScrumProgressViewStyle: ProgressViewStyle {
 
 #Preview(traits: .sizeThatFitsLayout) {
     ProgressView(value: 0.4)
-        .progressViewStyle(ScrumProgressViewStyle(theme: .buttercup))
+        .progressViewStyle(ScrumProgressViewStyle(theme: .green))
 }

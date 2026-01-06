@@ -22,6 +22,8 @@ struct ScrumsView: View {
                 .listRowBackground(scrum.theme.mainColor)
             }
             .navigationTitle("Daily Scrums")
+            .listRowSpacing(15)
+            .padding(.top, 20)
             .toolbar{
                 Button(action: {
                     isPresentingNewScramView = true

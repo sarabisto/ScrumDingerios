@@ -18,6 +18,6 @@ struct ThemePicker: View {
 
 
 #Preview {
-    @Previewable @State var theme = Theme.periwinkle
+    @Previewable @State var theme = Theme.green
     ThemePicker(selection: $theme)
 }

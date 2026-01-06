@@ -49,5 +49,5 @@ struct MeetingHeaderView: View {
 
 
 #Preview(traits: .sizeThatFitsLayout) {
-    MeetingHeaderView(secondsElapsed: 60, secondsRemaining: 180, theme: .bubblegum)
+    MeetingHeaderView(secondsElapsed: 60, secondsRemaining: 180, theme: .green)
 }

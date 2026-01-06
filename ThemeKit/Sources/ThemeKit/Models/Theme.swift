@@ -6,27 +6,30 @@ import SwiftUI
 
 public enum Theme: String, CaseIterable, Identifiable, Codable {
 
-    case bubblegum
-    case buttercup
-    case indigo
-    case lavender
-    case magenta
-    case navy
-    case orange
-    case oxblood
-    case periwinkle
-    case poppy
-    case purple
-    case seafoam
-    case sky
-    case tan
-    case teal
-    case yellow
+    case darkBrown
+    case lightBrown
+    case green
+    case gray
+    case darkGreen
+    case darkerGreen
+    case cream
+
     
     public var accentColor: Color {
         switch self {
-        case .bubblegum, .buttercup, .lavender, .orange, .periwinkle, .poppy, .seafoam, .sky, .tan, .teal, .yellow: return .black
-        case .indigo, .magenta, .navy, .oxblood, .purple: return .white
+        case .lightBrown, .darkBrown, .green, .gray, .darkGreen, .darkerGreen, .cream: return .black
+        }
+    }
+    public var white: Color{
+        return .white
+    }
+    public var black: Color{
+        return .black
+    }
+    public var textColor: Color{
+        switch self {
+        case .lightBrown, .green, .gray, .cream: return .black
+        case .darkBrown, .darkGreen, .darkerGreen: return .white
         }
     }
     public var mainColor: Color {

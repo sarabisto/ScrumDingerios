@@ -10,12 +10,12 @@ struct ThemeView: View {
             .padding(4)
             .frame(maxWidth: .infinity)
             .background(theme.mainColor)
-            .foregroundColor(theme.accentColor)
+            .foregroundColor(theme.textColor)
             .clipShape(RoundedRectangle(cornerRadius: 4))
     }
 }
 
 
 #Preview {
-    ThemeView(theme: .buttercup)
+    ThemeView(theme: .darkBrown)
 }

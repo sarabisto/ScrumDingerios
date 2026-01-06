@@ -13,18 +13,23 @@ struct MeetingView: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 16.0)
-                .fill(scrum.theme.mainColor)
+                .fill(scrum.theme.white)
             VStack {
                 MeetingHeaderView(secondsElapsed: scrumTimer.secondsElapsed,
                                   secondsRemaining: scrumTimer.secondsRemaining,
                                   theme: scrum.theme)
+                Spacer()
                 Circle()
                     .strokeBorder(lineWidth: 24)
+                    .frame(width: 220, height: 220)
+                    .foregroundColor(scrum.theme.mainColor)
+                Spacer()
                 MeetingFooterView(speakers: scrumTimer.speakers, skipAction: scrumTimer.skipSpeaker)
             }
+            .padding()
         }
         .padding()
-        .foregroundColor(scrum.theme.accentColor)
+        .foregroundColor(scrum.theme.black)
         .onAppear {
             startScrum()
             

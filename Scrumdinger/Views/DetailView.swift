@@ -15,20 +15,23 @@ struct DetailView: View {
                 NavigationLink(destination: MeetingView(scrum: $scrum)) {
                     Label("Start Meeting", systemImage: "timer")
                         .font(.headline)
-                        .foregroundColor(.accentColor)
+                        .foregroundColor(scrum.theme.accentColor)
+                    
                 }
                 HStack {
                     Label("Length", systemImage: "clock")
+                        .foregroundColor(scrum.theme.accentColor)
                     Spacer()
                     Text("\(scrum.lengthInMinutes) minutes")
                 }
                 .accessibilityElement(children: .combine)
                 HStack {
                     Label("Theme", systemImage: "paintpalette")
+                        .foregroundColor(scrum.theme.accentColor)
                     Spacer()
                     Text(scrum.theme.name)
                         .padding(4)
-                        .foregroundColor(scrum.theme.accentColor)
+                        .foregroundColor(scrum.theme.textColor)
                         .background(scrum.theme.mainColor)
                         .cornerRadius(4)
                 }
@@ -37,11 +40,13 @@ struct DetailView: View {
             Section(header: Text("Attendees")) {
                 ForEach(scrum.attendees) { attendee in
                     Label(attendee.name, systemImage: "person")
+                        .foregroundColor(scrum.theme.accentColor)
                 }
             }
             Section(header: Text("History")){
                 if scrum.history.isEmpty{
                     Label("No meeting yet", systemImage: "calendar.badge.exclamationmark")
+                        .foregroundColor(scrum.theme.accentColor)
                 }
                 ForEach(scrum.history){ history in
                     HStack{
